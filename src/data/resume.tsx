@@ -213,18 +213,6 @@ const work: WorkEntry[] = [
     ],
   },
   {
-    company: "Wisconsin Robotics",
-    href: "https://wisconsinrobotics.org",
-    title: "Software Developer",
-    logoUrl: "/logos/wisconsin_robotics.png",
-    initials: "WR",
-    start: "Sep 2023",
-    end: "May 2024",
-    bullets: [
-      "Integrated an RTK differential GNSS system into a rover's ROS stack for high-precision localization.",
-    ],
-  },
-  {
     company: "Superlative Technologies",
     href: "https://www.suprtek.com",
     title: "Software Development Intern",
