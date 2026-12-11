@@ -152,8 +152,8 @@ const work: WorkEntry[] = [
   },
   {
     company: "Wisconsin Autonomous",
-    href: "https://wa.wisc.edu",
-    title: "Controls Lead and Technical Advisor",
+    href: "https://wisconsinautonomous.com",
+    title: "Technical Advisor",
     logoUrl: "/logos/wa.png",
     initials: "WA",
     start: "Oct 2023",
@@ -161,10 +161,10 @@ const work: WorkEntry[] = [
     bullets: [
       "SAE AutoDrive Challenge II: placed 2nd of 10 North American teams in Years 4 and 5.",
       "Joined in Oct 2023 as a controls software engineer and built an A* path-planning ROS 2 service in C++ on HD-map data.",
-      "As controls lead, led the software-in-the-loop simulation and test suite in Simulink and RoadRunner: a 14-DOF vehicle dynamics model, GPS, IMU and wheel-encoder models, and fault injection, validated against field data.",
+      "As controls lead from 2024 to 2025, led the software-in-the-loop simulation and test suite in Simulink and RoadRunner: a 14-DOF vehicle dynamics model, GPS, IMU and wheel-encoder models, and fault injection, validated against field data.",
       "Moved the low-level controller from PID to model predictive control (acados, CasADi) under hard real-time limits, improving tracking and ride quality on the vehicle.",
       "Carried the autonomy stack onto a 2023 Chevrolet Bolt EUV for closed-course testing at Mcity, and built a Docker and GitHub Actions pipeline that runs every RoadRunner scenario against the ROS 2 stack and publishes the metrics to Grafana.",
-      "EcoCAR Innovation Challenge (2026 to present): building the simulation platform and leading controls for trajectory optimization and tracking, automated parking, adaptive cruise control and lane keeping.",
+      "EcoCAR Innovation Challenge (2026 to present): building the simulation platform and advising on trajectory optimization and tracking, automated parking, adaptive cruise control and lane keeping.",
     ],
   },
   {
@@ -439,7 +439,7 @@ export const DATA = {
     "Physics simulation for robots and vehicles. Incoming engineer on the Tesla Optimus physics engine team.",
   summary: `I work on physics simulation for robots and vehicles. I am finishing a B.S. in Computer Sciences and Mathematics at UW-Madison in December 2026. In January I join the physics engine team for Tesla Optimus, where I interned in 2026.
 
-At the [Simulation-Based Engineering Lab](https://sbel.wisc.edu), advised by Prof. Dan Negrut, I work on off-road autonomy over deformable terrain, neural surrogate models for control, and the [Project Chrono](https://projectchrono.org) simulator. I lead Chrono::HIL, maintain SynChrono, and wrote the Metal ray-tracing backend for Chrono::Sensor. I also lead controls for [Wisconsin Autonomous](https://wa.wisc.edu).
+At the [Simulation-Based Engineering Lab](https://sbel.wisc.edu), advised by Prof. Dan Negrut, I work on off-road autonomy over deformable terrain, neural surrogate models for control, and the [Project Chrono](https://projectchrono.org) simulator. I lead Chrono::HIL, maintain SynChrono, and wrote the Metal ray-tracing backend for Chrono::Sensor. I am also a technical advisor for [Wisconsin Autonomous](https://wisconsinautonomous.com).
 
 In my free time I enjoy 3D printing and automating things, from my home to the tools I use every day.`,
   avatarUrl: "/avatar.jpg",
