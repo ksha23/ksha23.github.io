@@ -153,7 +153,7 @@ const work: WorkEntry[] = [
   {
     company: "Wisconsin Autonomous",
     href: "https://wisconsinautonomous.com",
-    title: "Technical Advisor",
+    title: "Technical Advisor, UW-Madison student autonomous-vehicle team",
     logoUrl: "/logos/wa.png",
     initials: "WA",
     start: "Oct 2023",
