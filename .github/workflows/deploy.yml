@@ -39,3 +39,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # Tell Bing and the other IndexNow search engines that the site changed.
+      # The key is public by design: it must match public/7e08d16f68c3e80074bd860aa5bdb172.txt.
+      - name: Notify IndexNow
+        continue-on-error: true  # the site is already live, so a failed notice is not a failed deploy
+        env:
+          KEY: 7e08d16f68c3e80074bd860aa5bdb172
+        run: |
+          curl --fail -sS -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"ksha23.github.io\",\"key\":\"$KEY\",\"keyLocation\":\"https://ksha23.github.io/$KEY.txt\",\"urlList\":[\"https://ksha23.github.io/\",\"https://ksha23.github.io/Kyle_Sha_Resume.pdf\"]}"
