@@ -253,10 +253,17 @@ const researchProjects: Project[] = [
   },
   {
     title: "Quadruped on granular terrain with learned reduced dynamics",
+    href: "https://github.com/uwsbel/sbel-reproducibility/tree/master/2026/Zhang-IEEEAccess-ContactNRD",
     description:
-      "A Unitree Go2 walking on sand simulated in Chrono. Fine-tuning its policy inside a learned reduced model of the terrain improved velocity tracking when checked back in the full simulation.",
+      "A Unitree Go2 walking on sand simulated in Chrono. Fine-tuning its policy inside a learned reduced model of the terrain improved velocity tracking when checked back in the full simulation. Part of the paper under review listed below.",
     technologies: ["PyTorch", "Chrono SPH", "Reinforcement learning", "Unitree Go2"],
-    links: [],
+    links: [
+      {
+        type: "Reproducibility",
+        href: "https://github.com/uwsbel/sbel-reproducibility/tree/master/2026/Zhang-IEEEAccess-ContactNRD",
+        icon: <Icons.github className="size-3" />,
+      },
+    ],
     image: "/projects/go2_sand.webp",
   },
   {
@@ -386,6 +393,20 @@ const sideProjects: Project[] = [
 ];
 
 const publications: Publication[] = [
+  {
+    title: "Contact-Aware Neural Reduced Dynamics for Robot Policy Learning",
+    authors: ["H. Zhang", "H. Wang", "K. A. Sha", "H. Wang", "Y. Zang", "D. Negrut"],
+    self: 2,
+    venue: "Under review at IEEE Access",
+    year: "2026",
+    links: [
+      {
+        title: "Reproducibility",
+        href: "https://github.com/uwsbel/sbel-reproducibility/tree/master/2026/Zhang-IEEEAccess-ContactNRD",
+        icon: <Icons.github className="h-3 w-3" />,
+      },
+    ],
+  },
   {
     title: "Terrain-Aware, Latency-Robust Control for Off-Road Autonomy and Teleoperation",
     authors: ["K. Sha", "Z. Zhou", "R. Serban", "D. Negrut"],
