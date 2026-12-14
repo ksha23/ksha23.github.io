@@ -8,7 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { DATA } from "@/data/resume";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Company logo, or the company's initials in the same circle when there is no logo.
@@ -39,6 +39,53 @@ function LogoImage({ src, alt, initials }: { src: string; alt: string; initials:
 // A company can appear twice (two roles), so each entry is keyed by company, title and start.
 function entryKey(work: (typeof DATA.work)[number]) {
   return `${work.company}|${work.title}|${work.start}`;
+}
+
+// A video thumbnail that swaps to YouTube's privacy-enhanced player only when clicked,
+// so nothing loads from YouTube until a visitor asks for it.
+function VideoPreview({ youtubeId, title, thumbnail }: { youtubeId: string; title: string; thumbnail: string }) {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <figure className="mt-3 w-full max-w-md">
+      <div className="relative aspect-video overflow-hidden rounded-lg border bg-black">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+            title={title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            className="absolute inset-0 size-full"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            className="group absolute inset-0 size-full cursor-pointer"
+            aria-label={`Play video: ${title}`}
+          >
+            <img src={thumbnail} alt="" className="size-full object-cover" loading="lazy" />
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex size-14 items-center justify-center rounded-full bg-black/70 text-white transition-colors group-hover:bg-red-600">
+                <Play className="ml-0.5 size-6 fill-current" />
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-1.5 text-xs text-muted-foreground">
+        {title}.{" "}
+        <a
+          href={`https://www.youtube.com/watch?v=${youtubeId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-foreground"
+        >
+          Watch on YouTube
+        </a>
+      </figcaption>
+    </figure>
+  );
 }
 
 const OPEN_BY_DEFAULT = 5;
@@ -102,6 +149,7 @@ export default function WorkSection() {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
+            {work.video && <VideoPreview {...work.video} />}
           </AccordionContent>
         </AccordionItem>
       ))}

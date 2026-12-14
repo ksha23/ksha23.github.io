@@ -23,6 +23,8 @@ export type WorkEntry = {
   start: string;
   end: string;
   bullets: string[];
+  // Optional YouTube video, shown as a preview that plays in place when clicked.
+  video?: { youtubeId: string; title: string; thumbnail: string };
 };
 
 export type ProjectLink = { type: string; href: string; icon: React.ReactNode };
@@ -166,6 +168,11 @@ const work: WorkEntry[] = [
       "Carried the autonomy stack onto a 2023 Chevrolet Bolt EUV for closed-course testing at Mcity, and built a Docker and GitHub Actions pipeline that runs every RoadRunner scenario against the ROS 2 stack and publishes the metrics to Grafana.",
       "EcoCAR Innovation Challenge (2026 to present): building the simulation platform and advising on trajectory optimization and tracking, automated parking, adaptive cruise control and lane keeping.",
     ],
+    video: {
+      youtubeId: "buRxjcsR3aQ",
+      title: "Wisconsin Autonomous AV 2025",
+      thumbnail: "/projects/wa_av_2025.webp",
+    },
   },
   {
     company: "DecisionPoint Corporation",
