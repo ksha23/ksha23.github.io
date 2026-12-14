@@ -234,3 +234,25 @@
   }
 
 }
+/*
+  Page-load fade used by BlurFade and BlurFadeText. It is plain CSS, so the text is
+  already visible in the HTML for crawlers and readers that do not run JavaScript.
+  The component sets the duration, delay, offset and blur through inline variables.
+*/
+@keyframes blur-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--blur-fade-y, -6px));
+    filter: blur(var(--blur-fade-blur, 6px));
+  }
+}
+
+.blur-fade {
+  animation: blur-fade-in var(--blur-fade-duration, 0.4s) ease-out var(--blur-fade-delay, 0s) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-fade {
+    animation: none;
+  }
+}

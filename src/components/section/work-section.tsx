@@ -124,7 +124,7 @@ export default function WorkSection() {
           key={entryKey(work)}
           value={entryKey(work)}
           disabled={!hasDetails(work)}
-          className="w-full border-b-0 grid gap-2"
+          className="w-full border-b-0 grid"
         >
           <AccordionTrigger className="hover:no-underline -mx-2 px-2 py-1.5 cursor-pointer transition-colors rounded-lg hover:bg-muted/60 group [&>svg]:hidden data-[disabled]:cursor-default data-[disabled]:hover:bg-transparent data-[disabled]:opacity-100">
             <div className="flex items-center gap-x-3 justify-between w-full text-left">
@@ -155,7 +155,7 @@ export default function WorkSection() {
               </div>
             </div>
           </AccordionTrigger>
-          <AccordionContent className="p-0 ml-13 md:ml-15 text-xs sm:text-sm text-muted-foreground">
+          <AccordionContent className="p-0 pt-2 ml-13 md:ml-15 text-xs sm:text-sm text-muted-foreground">
             <ul className="list-disc pl-4 space-y-1">
               {work.bullets.map((bullet) => (
                 <li key={bullet}>{bullet}</li>
