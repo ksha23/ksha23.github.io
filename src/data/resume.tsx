@@ -272,7 +272,7 @@ const researchProjects: Project[] = [
         icon: <Icons.github className="size-3" />,
       },
     ],
-    image: "/projects/metal_parity.webp",
+    image: "/projects/metal_render.webp",
   },
   {
     title: "Chrono::HIL and SynChrono",
@@ -482,7 +482,7 @@ In my free time I enjoy 3D printing and automating things, from my home to the t
     {
       school: "University of Wisconsin-Madison",
       href: "https://www.wisc.edu",
-      degree: "B.S. Computer Sciences and Mathematics, GPA 3.97 / 4.0",
+      degree: "B.S. Computer Sciences and Mathematics",
       logoUrl: "/logos/uw_crest.png",
       start: "Sep 2023",
       end: "Dec 2026",
