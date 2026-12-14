@@ -2,15 +2,8 @@
 // there first and copy the change in.
 import { Icons } from "@/components/icons";
 import { HomeIcon } from "lucide-react";
-import { Python } from "@/components/ui/svgs/python";
-import { Docker } from "@/components/ui/svgs/docker";
-import { Java } from "@/components/ui/svgs/java";
-import { Csharp } from "@/components/ui/svgs/csharp";
-import { Typescript } from "@/components/ui/svgs/typescript";
 
-type SkillIcon = React.ComponentType<{ className?: string }>;
-
-export type Skill = { name: string; icon?: SkillIcon };
+export type Skill = { name: string };
 
 export type SkillGroup = { group: string; items: Skill[] };
 
@@ -83,13 +76,13 @@ const skills: SkillGroup[] = [
     group: "Languages",
     items: [
       { name: "C++" },
-      { name: "Python", icon: Python },
+      { name: "Python" },
       { name: "C" },
       { name: "Swift" },
-      { name: "Java", icon: Java },
-      { name: "C#", icon: Csharp },
+      { name: "Java" },
+      { name: "C#" },
       { name: "MATLAB" },
-      { name: "TypeScript", icon: Typescript },
+      { name: "TypeScript" },
       { name: "SQL" },
     ],
   },
@@ -101,7 +94,7 @@ const skills: SkillGroup[] = [
       { name: "Django" },
       { name: "AWS" },
       { name: "Terraform" },
-      { name: "Docker", icon: Docker },
+      { name: "Docker" },
       { name: "GitHub Actions" },
       { name: "GitLab CI" },
     ],
@@ -119,9 +112,9 @@ const work: WorkEntry[] = [
     title: "Robotics System Design Architecture Engineer",
     logoUrl: "/logos/tesla.png",
     initials: "T",
-    start: "Jan 2027",
-    end: "Present",
-    bullets: ["Physics engine team."],
+    start: "Starting Jan 2027",
+    end: "",
+    bullets: [],
   },
   {
     company: "Tesla Optimus",
@@ -352,7 +345,7 @@ const sideProjects: Project[] = [
     title: "preroll",
     href: "https://github.com/ksha23/preroll",
     description:
-      "A macOS menu bar app that cuts AirPlay output latency from about 2 s to about 360 ms.",
+      "A macOS menu bar app that cuts AirPlay output latency from about 2 s to about 360 ms on macOS 26 and earlier.",
     technologies: ["Swift", "macOS", "Audio"],
     links: [
       {
@@ -453,9 +446,9 @@ export const DATA = {
   location: "Madison, WI",
   description:
     "Physics simulation for robots and vehicles. Incoming engineer on the Tesla Optimus physics engine team.",
-  summary: `I work on physics simulation for robots and vehicles. I am finishing a B.S. in Computer Sciences and Mathematics at UW-Madison in December 2026. In January I join the physics engine team for Tesla Optimus, where I interned in 2026.
+  summary: `I am finishing a B.S. in Computer Sciences and Mathematics at UW-Madison in December 2026. In January I join the physics engine team for Tesla Optimus, where I interned in 2026.
 
-At the [Simulation-Based Engineering Lab](https://sbel.wisc.edu), advised by Prof. Dan Negrut, I work on off-road autonomy over deformable terrain, neural surrogate models for control, and the [Project Chrono](https://projectchrono.org) physics engine. I lead Chrono::HIL, maintain SynChrono, and wrote the Metal ray-tracing backend for Chrono::Sensor. I am also a technical advisor for [Wisconsin Autonomous](https://wisconsinautonomous.com), UW-Madison's student self-driving team, which builds full-stack autonomous vehicles for competitions such as the [SAE AutoDrive Challenge](https://www.autodrivechallenge.com) and the [EcoCAR Innovation Challenge](https://avtcseries.org/about-the-ecocar-innovation-challenge/).
+At the [Simulation-Based Engineering Lab](https://sbel.wisc.edu), advised by Prof. Dan Negrut, I work on off-road autonomy over deformable terrain, neural surrogate models for control, and the [Project Chrono](https://projectchrono.org) physics engine. I am also a technical advisor for [Wisconsin Autonomous](https://wisconsinautonomous.com), UW-Madison's student self-driving team, which builds full-stack autonomous vehicles for competitions such as the [SAE AutoDrive Challenge](https://www.autodrivechallenge.com) and the [EcoCAR Innovation Challenge](https://avtcseries.org/about-the-ecocar-innovation-challenge/).
 
 In my free time I enjoy 3D printing and automating things, from my home to the tools I use every day.`,
   avatarUrl: "/avatar.jpg",

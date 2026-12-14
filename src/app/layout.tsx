@@ -51,10 +51,21 @@ export const metadata: Metadata = {
     title: `${DATA.name}`,
     card: "summary_large_image",
   },
-  verification: {
-    google: "",
-    yandex: "",
-  },
+  alternates: { canonical: "/" },
+  // Google Search Console ownership check for https://ksha23.github.io/ (kylesha585@gmail.com).
+  verification: { google: "crhkQZ3IM0711vT4j-elGB2nLiYEbjM1V2D5rlhkYF0" },
+};
+
+// Structured data so search engines connect this page to Kyle's name and profiles.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: DATA.name,
+  url: DATA.url,
+  image: `${DATA.url}${DATA.avatarUrl}`,
+  description: DATA.description,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Wisconsin-Madison" },
+  sameAs: [DATA.contact.social.GitHub.url, DATA.contact.social.LinkedIn.url],
 };
 
 export default function RootLayout({
@@ -71,6 +82,10 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <TooltipProvider delayDuration={0}>
             <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">

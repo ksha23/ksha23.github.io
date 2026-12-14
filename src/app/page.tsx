@@ -99,12 +99,15 @@ export default function Page() {
                       <div className="font-sans text-sm text-muted-foreground">
                         {education.degree}
                       </div>
+                      <div className="sm:hidden font-sans text-xs tabular-nums text-muted-foreground">
+                        {education.start} - {education.end}
+                      </div>
                       <div className="font-sans text-xs text-muted-foreground mt-1">
                         {education.coursework}
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
+                  <div className="hidden sm:flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
                     <span>
                       {education.start} - {education.end}
                     </span>
@@ -129,10 +132,9 @@ export default function Page() {
                     {group.items.map((skill) => (
                       <div
                         key={skill.name}
-                        className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2"
+                        className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-7 sm:h-8 w-fit px-3 sm:px-4 flex items-center gap-2"
                       >
-                        {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" />}
-                        <span className="text-foreground text-sm font-medium">{skill.name}</span>
+                        <span className="text-foreground text-xs sm:text-sm font-medium">{skill.name}</span>
                       </div>
                     ))}
                   </div>

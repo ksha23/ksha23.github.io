@@ -41,6 +41,15 @@ function entryKey(work: (typeof DATA.work)[number]) {
   return `${work.company}|${work.title}|${work.start}`;
 }
 
+// "Start - End", or just the start text for a role that has not begun ("Starting Jan 2027").
+function dateRange(work: { start: string; end: string }) {
+  return work.end ? `${work.start} - ${work.end}` : work.start;
+}
+
+function hasDetails(work: { bullets: string[]; video?: unknown }) {
+  return work.bullets.length > 0 || Boolean(work.video);
+}
+
 // A video thumbnail that swaps to YouTube's privacy-enhanced player only when clicked,
 // so nothing loads from YouTube until a visitor asks for it.
 function VideoPreview({ youtubeId, title, thumbnail }: { youtubeId: string; title: string; thumbnail: string }) {
@@ -93,9 +102,9 @@ const OPEN_BY_DEFAULT = 5;
 export default function WorkSection() {
   // The most recent jobs start open. The rest open on click or with "Expand all".
   const openByDefault = DATA.work.slice(0, OPEN_BY_DEFAULT).map(entryKey);
-  const allKeys = DATA.work.map(entryKey);
+  const allKeys = DATA.work.filter(hasDetails).map(entryKey);
   const [open, setOpen] = useState<string[]>(openByDefault);
-  const allOpen = open.length === allKeys.length;
+  const allOpen = allKeys.every((key) => open.includes(key));
 
   return (
     <div className="grid gap-6">
@@ -114,9 +123,10 @@ export default function WorkSection() {
         <AccordionItem
           key={entryKey(work)}
           value={entryKey(work)}
+          disabled={!hasDetails(work)}
           className="w-full border-b-0 grid gap-2"
         >
-          <AccordionTrigger className="hover:no-underline -mx-2 px-2 py-1.5 cursor-pointer transition-colors rounded-lg hover:bg-muted/60 group [&>svg]:hidden">
+          <AccordionTrigger className="hover:no-underline -mx-2 px-2 py-1.5 cursor-pointer transition-colors rounded-lg hover:bg-muted/60 group [&>svg]:hidden data-[disabled]:cursor-default data-[disabled]:hover:bg-transparent data-[disabled]:opacity-100">
             <div className="flex items-center gap-x-3 justify-between w-full text-left">
               <div className="flex items-center gap-x-3 flex-1 min-w-0">
                 <LogoImage src={work.logoUrl} alt={work.company} initials={work.initials} />
@@ -128,18 +138,20 @@ export default function WorkSection() {
                     {work.title}
                   </div>
                   <div className="sm:hidden text-xs tabular-nums text-muted-foreground">
-                    {work.start} - {work.end}
+                    {dateRange(work)}
                   </div>
                 </div>
               </div>
               <div className="flex items-center gap-3 text-xs tabular-nums text-muted-foreground text-right flex-none">
                 <span className="hidden sm:inline">
-                  {work.start} - {work.end}
+                  {dateRange(work)}
                 </span>
                 {/* Always visible, so it is clear every entry opens for details. */}
-                <span className="size-7 rounded-full border bg-background flex items-center justify-center flex-none group-hover:bg-muted transition-colors">
-                  <ChevronDown className="size-4 stroke-2 transition-transform duration-200 group-data-[state=open]:rotate-180" />
-                </span>
+                {hasDetails(work) && (
+                  <span className="size-7 rounded-full border bg-background flex items-center justify-center flex-none group-hover:bg-muted transition-colors">
+                    <ChevronDown className="size-4 stroke-2 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                  </span>
+                )}
               </div>
             </div>
           </AccordionTrigger>
