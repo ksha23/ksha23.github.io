@@ -22,7 +22,11 @@ export default function ContactSection() {
         <Link href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
           GitHub
         </Link>
-        .
+        . My{" "}
+        <Link href="/Kyle_Sha_Resume.pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>
+          resume
+        </Link>{" "}
+        is a one-page PDF.
       </p>
     </div>
   );

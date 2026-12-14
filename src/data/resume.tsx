@@ -1,7 +1,7 @@
 // All site text lives here. The wording comes from ~/personal-site/CONTENT.md, so change it
 // there first and copy the change in.
 import { Icons } from "@/components/icons";
-import { HomeIcon } from "lucide-react";
+import { FileTextIcon, HomeIcon } from "lucide-react";
 
 export type Skill = { name: string };
 
@@ -453,7 +453,10 @@ At the [Simulation-Based Engineering Lab](https://sbel.wisc.edu), advised by Pro
 In my free time I enjoy 3D printing and automating things, from my home to the tools I use every day.`,
   avatarUrl: "/avatar.jpg",
   skills,
-  navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
+  navbar: [
+    { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "/Kyle_Sha_Resume.pdf", icon: FileTextIcon, label: "Resume" },
+  ],
   contact: {
     email: "kylesha585@gmail.com",
     social: {
