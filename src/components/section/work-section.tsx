@@ -1,12 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import { useState } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { DATA } from "@/data/resume";
 import { ChevronDown, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -37,7 +31,7 @@ function LogoImage({ src, alt, initials }: { src: string; alt: string; initials:
 }
 
 // A company can appear twice (two roles), so each entry is keyed by company, title and start.
-function entryKey(work: (typeof DATA.work)[number]) {
+function entryKey(work: { company: string; title: string; start: string }) {
   return `${work.company}|${work.title}|${work.start}`;
 }
 
@@ -97,14 +91,128 @@ function VideoPreview({ youtubeId, title, thumbnail }: { youtubeId: string; titl
   );
 }
 
-const OPEN_BY_DEFAULT = 5;
+type Work = (typeof DATA.work)[number];
+
+const OPEN_DURATION_MS = 200;
+
+// One job. Closed, it shows the first three lines of its bullets, ending in "…" when there is more.
+// Open, it shows every bullet and the video, if any.
+function WorkEntry({ work, open, onToggle }: { work: Work; open: boolean; onToggle: () => void }) {
+  const detailsId = useId();
+  const detailsRef = useRef<HTMLDivElement>(null);
+  // Whether the bullets run past three lines. Unknown (null) until measured in the browser.
+  const [overflows, setOverflows] = useState<boolean | null>(null);
+  // Height of the three-line preview, where the open animation starts.
+  const previewHeight = useRef(0);
+  const hasMore = Boolean(work.video) || overflows === true;
+
+  // Measure while closed, and again when the width changes the line breaks.
+  useLayoutEffect(() => {
+    const details = detailsRef.current;
+    if (!details || open) return;
+    const measure = () => {
+      previewHeight.current = details.clientHeight;
+      setOverflows(details.scrollHeight > details.clientHeight + 1);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(details);
+    return () => observer.disconnect();
+  }, [open]);
+
+  // Grow from the preview to the full height when opened. Closing is instant.
+  useLayoutEffect(() => {
+    const details = detailsRef.current;
+    if (!details || !open || previewHeight.current === 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    details.animate(
+      [{ height: `${previewHeight.current}px` }, { height: `${details.scrollHeight}px` }],
+      { duration: OPEN_DURATION_MS, easing: "ease-out" }
+    );
+  }, [open]);
+
+  // Clicking the preview text also opens it, unless the visitor is selecting text.
+  const openFromPreview = () => {
+    if (open || !hasMore) return;
+    if (window.getSelection()?.toString()) return;
+    onToggle();
+  };
+
+  return (
+    <div className="w-full grid">
+      <button
+        type="button"
+        onClick={onToggle}
+        disabled={!hasMore}
+        aria-expanded={hasMore ? open : undefined}
+        aria-controls={hasDetails(work) ? detailsId : undefined}
+        className="group -mx-2 px-2 py-1.5 rounded-lg text-left transition-colors enabled:cursor-pointer enabled:hover:bg-muted/60"
+      >
+        <div className="flex items-center gap-x-3 justify-between w-full">
+          <div className="flex items-center gap-x-3 flex-1 min-w-0">
+            <LogoImage src={work.logoUrl} alt={work.company} initials={work.initials} />
+            <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
+              <div className="font-semibold leading-none flex items-center gap-2">
+                {work.company}
+              </div>
+              <div className="font-sans text-sm text-muted-foreground">
+                {work.title}
+              </div>
+              <div className="sm:hidden text-xs tabular-nums text-muted-foreground">
+                {dateRange(work)}
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 text-xs tabular-nums text-muted-foreground text-right flex-none">
+            <span className="hidden sm:inline">
+              {dateRange(work)}
+            </span>
+            {/* Always visible on entries with more to read. Hidden until measured, so it never flickers. */}
+            {hasDetails(work) && (
+              <span
+                className={cn(
+                  "size-7 rounded-full border bg-background flex items-center justify-center flex-none group-hover:bg-muted transition-colors",
+                  !hasMore && "invisible"
+                )}
+              >
+                <ChevronDown className={cn("size-4 stroke-2 transition-transform duration-200", open && "rotate-180")} />
+              </span>
+            )}
+          </div>
+        </div>
+      </button>
+      {hasDetails(work) && (
+        <div
+          id={detailsId}
+          ref={detailsRef}
+          onClick={openFromPreview}
+          className={cn(
+            "pt-2 ml-13 md:ml-15 text-xs sm:text-sm text-muted-foreground overflow-hidden",
+            !open && "line-clamp-3",
+            !open && hasMore && "cursor-pointer"
+          )}
+        >
+          <ul className="list-disc pl-4 space-y-1">
+            {work.bullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+          {open && work.video && <VideoPreview {...work.video} />}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function WorkSection() {
-  // The most recent jobs start open. The rest open on click or with "Expand all".
-  const openByDefault = DATA.work.slice(0, OPEN_BY_DEFAULT).map(entryKey);
+  // Every entry starts as a three-line preview. Entries open on click or with "Expand all".
   const allKeys = DATA.work.filter(hasDetails).map(entryKey);
-  const [open, setOpen] = useState<string[]>(openByDefault);
+  const [open, setOpen] = useState<string[]>([]);
   const allOpen = allKeys.every((key) => open.includes(key));
+
+  const toggle = (key: string) => {
+    setOpen((keys) => (keys.includes(key) ? keys.filter((k) => k !== key) : [...keys, key]));
+  };
 
   return (
     <div className="grid gap-6">
@@ -118,54 +226,16 @@ export default function WorkSection() {
           {allOpen ? "Collapse all" : "Expand all"}
         </button>
       </div>
-    <Accordion type="multiple" value={open} onValueChange={setOpen} className="w-full grid gap-4">
-      {DATA.work.map((work) => (
-        <AccordionItem
-          key={entryKey(work)}
-          value={entryKey(work)}
-          disabled={!hasDetails(work)}
-          className="w-full border-b-0 grid"
-        >
-          <AccordionTrigger className="hover:no-underline -mx-2 px-2 py-1.5 cursor-pointer transition-colors rounded-lg hover:bg-muted/60 group [&>svg]:hidden data-[disabled]:cursor-default data-[disabled]:hover:bg-transparent data-[disabled]:opacity-100">
-            <div className="flex items-center gap-x-3 justify-between w-full text-left">
-              <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                <LogoImage src={work.logoUrl} alt={work.company} initials={work.initials} />
-                <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
-                  <div className="font-semibold leading-none flex items-center gap-2">
-                    {work.company}
-                  </div>
-                  <div className="font-sans text-sm text-muted-foreground">
-                    {work.title}
-                  </div>
-                  <div className="sm:hidden text-xs tabular-nums text-muted-foreground">
-                    {dateRange(work)}
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                <span className="hidden sm:inline">
-                  {dateRange(work)}
-                </span>
-                {/* Always visible, so it is clear every entry opens for details. */}
-                {hasDetails(work) && (
-                  <span className="size-7 rounded-full border bg-background flex items-center justify-center flex-none group-hover:bg-muted transition-colors">
-                    <ChevronDown className="size-4 stroke-2 transition-transform duration-200 group-data-[state=open]:rotate-180" />
-                  </span>
-                )}
-              </div>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent className="p-0 pt-2 ml-13 md:ml-15 text-xs sm:text-sm text-muted-foreground">
-            <ul className="list-disc pl-4 space-y-1">
-              {work.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-            {work.video && <VideoPreview {...work.video} />}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+      <div className="w-full grid gap-4">
+        {DATA.work.map((work) => (
+          <WorkEntry
+            key={entryKey(work)}
+            work={work}
+            open={open.includes(entryKey(work))}
+            onToggle={() => toggle(entryKey(work))}
+          />
+        ))}
+      </div>
     </div>
   );
 }
