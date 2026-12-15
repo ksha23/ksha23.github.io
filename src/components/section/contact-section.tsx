@@ -23,7 +23,8 @@ export default function ContactSection() {
           GitHub
         </Link>
         . My{" "}
-        <Link href="/Kyle_Sha_Resume.pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>
+        {/* No prefetch: the PDF is a file, not a page, so a prefetch only returns a 404. */}
+        <Link href="/Kyle_Sha_Resume.pdf" prefetch={false} target="_blank" rel="noopener noreferrer" className={linkClass}>
           resume
         </Link>{" "}
         is a one-page PDF.

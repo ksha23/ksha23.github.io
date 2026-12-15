@@ -28,6 +28,8 @@ export type Project = {
   description: string;
   technologies: string[];
   links: ProjectLink[];
+  // A short note shown as a plain badge, such as a code release that is still pending.
+  status?: string;
   image?: string;
   video?: string;
 };
@@ -258,6 +260,16 @@ const researchProjects: Project[] = [
       },
     ],
     image: "/projects/go2_sand.webp",
+  },
+  {
+    // The repository (uwsbel/NRD) is private until release, so the card has no link.
+    title: "NRD: a framework for neural reduced dynamics models",
+    description:
+      "Fit a neural reduced dynamics (NRD) model to data from a full simulator, train policies inside it across thousands of parallel environments, and check them back in the full simulation. I built it to run the NRD studies, from off-road vehicles to humanoids, on one codebase. It accompanies the paper under review listed below.",
+    technologies: ["PyTorch", "Reinforcement learning", "Chrono", "MuJoCo"],
+    links: [],
+    status: "Code to be released",
+    image: "/projects/nrd_preview.webp",
   },
   {
     title: "Metal ray tracing for Chrono::Sensor",

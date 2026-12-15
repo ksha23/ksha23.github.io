@@ -21,6 +21,7 @@ function ProjectGrid({ projects, delayOffset }: { projects: Project[]; delayOffs
                         image={project.image}
                         video={project.video}
                         links={project.links}
+                        status={project.status}
                     />
                 </BlurFade>
             ))}

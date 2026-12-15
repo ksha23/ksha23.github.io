@@ -38,7 +38,17 @@ interface Props {
     type: string;
     href: string;
   }[];
+  status?: string;
   className?: string;
+}
+
+// A note such as "Code to be released". It is not a link, so it is styled apart from the black link badges.
+function StatusBadge({ status }: { status: string }) {
+  return (
+    <Badge className="text-xs bg-background/90 text-foreground border border-border" variant="outline">
+      {status}
+    </Badge>
+  );
 }
 
 function LinkBadges({ links }: { links: NonNullable<Props["links"]> }) {
@@ -74,6 +84,7 @@ export function ProjectCard({
   image,
   video,
   links,
+  status,
   className,
 }: Props) {
   // Cards without an image or video skip the media block and show their links in the body.
@@ -109,9 +120,10 @@ export function ProjectCard({
           ) : (
             media
           )}
-          {links && links.length > 0 && (
+          {((links && links.length > 0) || status) && (
             <div className="absolute top-2 right-2 flex flex-wrap gap-2">
-              <LinkBadges links={links} />
+              {status && <StatusBadge status={status} />}
+              {links && <LinkBadges links={links} />}
             </div>
           )}
         </div>
@@ -137,9 +149,10 @@ export function ProjectCard({
         <div className="text-xs flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
           <Markdown>{description}</Markdown>
         </div>
-        {!hasMedia && links && links.length > 0 && (
+        {!hasMedia && ((links && links.length > 0) || status) && (
           <div className="flex flex-wrap gap-2">
-            <LinkBadges links={links} />
+            {status && <StatusBadge status={status} />}
+            {links && <LinkBadges links={links} />}
           </div>
         )}
         {tags && tags.length > 0 && (
