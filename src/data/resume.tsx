@@ -368,7 +368,7 @@ const sideProjects: Project[] = [
     title: "preroll",
     href: "https://github.com/ksha23/preroll",
     description:
-      "A macOS menu bar app that cuts AirPlay output latency from about 2 s to about 360 ms on macOS 26 and earlier.",
+      "A macOS menu bar app that cuts AirPlay output latency from about 2 s to about 350 ms on macOS 26 and earlier.",
     technologies: ["Swift", "macOS", "Audio"],
     links: [
       {
@@ -377,6 +377,7 @@ const sideProjects: Project[] = [
         icon: <Icons.github className="size-3" />,
       },
     ],
+    image: "/projects/preroll_latency.webp",
   },
   {
     title: "tuxplay",
@@ -391,6 +392,7 @@ const sideProjects: Project[] = [
         icon: <Icons.github className="size-3" />,
       },
     ],
+    image: "/projects/tuxplay_speakers.webp",
   },
   {
     title: "LuxBridge",
@@ -405,6 +407,7 @@ const sideProjects: Project[] = [
         icon: <Icons.github className="size-3" />,
       },
     ],
+    image: "/projects/luxbridge_curve.webp",
   },
 ];
 

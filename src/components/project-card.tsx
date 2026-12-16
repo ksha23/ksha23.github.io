@@ -16,9 +16,12 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
   }
 
   return (
+    // Lazy: the project cards are below the first screen, and several images are animations near 1 MB.
     <img
       src={src}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       className="w-full h-48 object-cover"
       onError={() => setImageError(true)}
     />
