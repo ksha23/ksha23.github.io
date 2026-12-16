@@ -254,6 +254,11 @@ const researchProjects: Project[] = [
     technologies: ["PyTorch", "Chrono SPH", "Reinforcement learning", "Unitree Go2"],
     links: [
       {
+        type: "arXiv",
+        href: "https://arxiv.org/abs/2612.21354",
+        icon: <FileTextIcon className="size-3" />,
+      },
+      {
         type: "Reproducibility",
         href: "https://github.com/uwsbel/sbel-reproducibility/tree/master/2026/Zhang-IEEEAccess-ContactNRD",
         icon: <Icons.github className="size-3" />,
@@ -262,12 +267,18 @@ const researchProjects: Project[] = [
     image: "/projects/go2_sand.webp",
   },
   {
-    // The repository (uwsbel/NRD) is private until release, so the card has no link.
+    // The repository (uwsbel/NRD) is private until release, so the card links only the paper.
     title: "NRD: a framework for neural reduced dynamics models",
     description:
       "Fit a neural reduced dynamics (NRD) model to data from a full simulator, train policies inside it across thousands of parallel environments, and check them back in the full simulation. I built it to run the NRD studies, from off-road vehicles to humanoids, on one codebase. It accompanies the paper under review listed below.",
     technologies: ["PyTorch", "Reinforcement learning", "Chrono", "MuJoCo"],
-    links: [],
+    links: [
+      {
+        type: "arXiv",
+        href: "https://arxiv.org/abs/2612.21354",
+        icon: <FileTextIcon className="size-3" />,
+      },
+    ],
     status: "Code to be released",
     image: "/projects/nrd_preview.webp",
   },
@@ -405,6 +416,11 @@ const publications: Publication[] = [
     venue: "Under review at IEEE Access",
     year: "2026",
     links: [
+      {
+        title: "arXiv",
+        href: "https://arxiv.org/abs/2612.21354",
+        icon: <FileTextIcon className="h-3 w-3" />,
+      },
       {
         title: "Reproducibility",
         href: "https://github.com/uwsbel/sbel-reproducibility/tree/master/2026/Zhang-IEEEAccess-ContactNRD",
