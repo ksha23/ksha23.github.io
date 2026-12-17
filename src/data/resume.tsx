@@ -138,10 +138,10 @@ const work: WorkEntry[] = [
     logoUrl: "/logos/sbel.png",
     initials: "SB",
     start: "Sep 2025",
-    end: "Present",
+    end: "Dec 2026",
     bullets: [
-      "Lead Chrono::HIL, the open-source human-in-the-loop driving simulator used for teleoperation and human-factors studies.",
-      "Maintain SynChrono, Chrono's real-time multi-agent distributed simulation module.",
+      "Led Chrono::HIL, the open-source human-in-the-loop driving simulator used for teleoperation and human-factors studies.",
+      "Maintained SynChrono, Chrono's real-time multi-agent distributed simulation module.",
       "Off-road control on deformable soil: a neural tire-force surrogate inside a nonlinear MPC cut crosstrack error 62% against a Pacejka baseline, running at 100 Hz.",
       "Quadruped locomotion on granular terrain with neural reduced-dynamics models.",
       "Wrote the Metal ray-tracing backend for Chrono::Sensor, merged upstream.",
@@ -154,14 +154,14 @@ const work: WorkEntry[] = [
     logoUrl: "/logos/wa.png",
     initials: "WA",
     start: "Oct 2023",
-    end: "Present",
+    end: "Dec 2026",
     bullets: [
       "SAE AutoDrive Challenge II: placed 2nd of 10 North American teams in Years 4 and 5.",
       "Joined in Oct 2023 as a controls software engineer and built an A* path-planning ROS 2 service in C++ on HD-map data.",
       "As controls lead from 2024 to 2025, led the software-in-the-loop simulation and test suite in Simulink and RoadRunner: a 14-DOF vehicle dynamics model, GPS, IMU and wheel-encoder models, and fault injection, validated against field data.",
       "Moved the low-level controller from PID to model predictive control (acados, CasADi) under hard real-time limits, improving tracking and ride quality on the vehicle.",
       "Carried the autonomy stack onto a 2023 Chevrolet Bolt EUV for closed-course testing at Mcity, and built a Docker and GitHub Actions pipeline that runs every RoadRunner scenario against the ROS 2 stack and publishes the metrics to Grafana.",
-      "EcoCAR Innovation Challenge (2026 to present): building the simulation platform and advising on trajectory optimization and tracking, automated parking, adaptive cruise control and lane keeping.",
+      "EcoCAR Innovation Challenge (2026): built the simulation platform and advised on trajectory optimization and tracking, automated parking, adaptive cruise control and lane keeping.",
     ],
     video: {
       youtubeId: "buRxjcsR3aQ",
@@ -301,7 +301,7 @@ const researchProjects: Project[] = [
     title: "Chrono::HIL and SynChrono",
     href: "https://projectchrono.org",
     description:
-      "A human-in-the-loop driving simulator for teleoperation and human-factors studies, and the distributed module that keeps many simulated vehicles in sync across machines. I lead the first and maintain the second, including a network-latency model for remote driving.",
+      "A human-in-the-loop driving simulator for teleoperation and human-factors studies, and the distributed module that keeps many simulated vehicles in sync across machines. I led the first and maintained the second, including a network-latency model for remote driving.",
     technologies: ["C++", "Real-time simulation", "ROS 2", "Networking"],
     links: [
       {
@@ -477,9 +477,9 @@ export const DATA = {
   location: "Madison, WI",
   description:
     "Physics simulation for robots and vehicles. Incoming engineer on the Tesla Optimus physics engine team.",
-  summary: `I am finishing a B.S. in Computer Sciences and Mathematics at UW-Madison in December 2026. In January I join the physics engine team for Tesla Optimus, where I interned in 2026.
+  summary: `I graduated from UW-Madison in December 2026 with a B.S. in Computer Sciences and Mathematics. In January I join the physics engine team for Tesla Optimus, where I interned in 2026.
 
-At the [Simulation-Based Engineering Lab](https://sbel.wisc.edu), advised by Prof. Dan Negrut, I work on off-road autonomy over deformable terrain, neural surrogate models for control, and the [Project Chrono](https://projectchrono.org) physics engine. I am also a technical advisor for [Wisconsin Autonomous](https://wisconsinautonomous.com), UW-Madison's student self-driving team, which builds full-stack autonomous vehicles for competitions such as the [SAE AutoDrive Challenge](https://www.autodrivechallenge.com) and the [EcoCAR Innovation Challenge](https://avtcseries.org/about-the-ecocar-innovation-challenge/).
+At the [Simulation-Based Engineering Lab](https://sbel.wisc.edu), advised by Prof. Dan Negrut, I worked on off-road autonomy over deformable terrain, neural surrogate models for control, and the [Project Chrono](https://projectchrono.org) physics engine. I was also a technical advisor for [Wisconsin Autonomous](https://wisconsinautonomous.com), UW-Madison's student self-driving team, which builds full-stack autonomous vehicles for competitions such as the [SAE AutoDrive Challenge](https://www.autodrivechallenge.com) and the [EcoCAR Innovation Challenge](https://avtcseries.org/about-the-ecocar-innovation-challenge/).
 
 In my free time I enjoy 3D printing and automating things, from my home to the tools I use every day.`,
   avatarUrl: "/avatar.jpg",
